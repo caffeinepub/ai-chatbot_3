@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "AI-powered chatbot with React + TypeScript frontend, Motoko backend, OpenAI API integration, user authentication via Internet Identity, chat history storage, and admin dashboard with analytics",
+  "architectural_notes": [
+    "React + TypeScript frontend with Motoko backend",
+    "OpenAI API integration from frontend",
+    "Internet Identity for passwordless authentication",
+    "Canister-based data persistence",
+    "Deployed on Internet Computer blockchain"
+  ],
+  "known_issues": [
+    "OpenAI API key environment variable (VITE_OPENAI_API_KEY) needs to be configured"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-system-allowing-users-to-log-in-using-passkeys-google-apple-or-microsoft-accounts",
+      "title": "Implement Internet Identity authentication system allowing users to log in using passkeys, Google, Apple, or Microsoft accounts",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-chat-interface-with-real-time-messaging-ui-featuring-a-chatbox-display-area-message-input-field-and-send-button",
+      "title": "Create chat interface with real-time messaging UI featuring a chatbox display area, message input field, and send button",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-openai-api-gpt-4o-mini-model-to-generate-chatbot-responses-with-the-api-call-initiated-from-the-frontend-and-responses-displayed-in-the-chat-interface",
+      "title": "Integrate OpenAI API (gpt-4o-mini model) to generate chatbot responses, with the API call initiated from the frontend and responses displayed in the chat interface",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-frontend-view-to-display-user-s-chat-history-showing-previous-conversations-with-timestamps",
+      "title": "Create frontend view to display user's chat history, showing previous conversations with timestamps",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-admin-dashboard-accessible-to-authorized-admin-users-showing-total-user-count-recent-chat-logs-and-usage-analytics",
+      "title": "Build admin dashboard accessible to authorized admin users showing total user count, recent chat logs, and usage analytics",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-creative-visual-theme-with-a-modern-tech-forward-aesthetic-using-a-cohesive-color-palette-avoid-blue-and-purple-unless-specifically-requested-professional-typography-and-clean-layout-that-reflects-an-ai-assistant-application",
+      "title": "Design a creative visual theme with a modern, tech-forward aesthetic using a cohesive color palette (avoid blue and purple unless specifically requested), professional typography, and clean layout that reflects an AI assistant application",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-frontend-env-example-to-include-clear-instructions-for-setting-the-vite-openai-api-key-environment-variable-with-the-user-s-openai-api-key",
+      "title": "Update frontend/.env.example to include clear instructions for setting the VITE_OPENAI_API_KEY environment variable with the user's OpenAI API key",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-a-clear-error-message-in-the-chat-interface-when-vite-openai-api-key-is-not-configured-instructing-users-to-set-the-environment-variable-before-deployment",
+      "title": "Display a clear error message in the chat interface when VITE_OPENAI_API_KEY is not configured, instructing users to set the environment variable before deployment",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-frontend-ui-component-in-the-chat-interface-that-allows-authenticated-users-to-toggle-their-subscription-status-on-off",
+      "title": "Create a frontend UI component in the chat interface that allows authenticated users to toggle their subscription status on/off",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-react-query-hooks-for-managing-subscription-state-including-usegetsubscriptionstatus-for-fetching-status-and-usetogglesubscription-for-updating-subscription-preferences",
+      "title": "Add React Query hooks for managing subscription state including useGetSubscriptionStatus for fetching status and useToggleSubscription for updating subscription preferences",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication via Internet Identity",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Chat interface with real-time UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "OpenAI API integration for chatbot responses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Chat history storage in canister",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Admin dashboard with analytics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement backend storage for chat history, persisting user messages, bot responses, and timestamps in canister stable memory",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement role-based access control in the backend to distinguish between regular users and admin users, restricting admin-only endpoints",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Implement a subscription system in the backend main actor allowing users to subscribe to receive notifications or updates about new messages or events",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AI Chatbot",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

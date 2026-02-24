@@ -1,0 +1,71 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T09:44:10.209Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-11",
+        "summary": "Implement a subscription system in the backend main actor allowing users to subscribe to receive notifications or updates about new messages or events",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Create a frontend UI component in the chat interface that allows authenticated users to toggle their subscription status on/off",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SubscriptionToggle.tsx",
+          "frontend/src/components/ChatInterface.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SubscriptionToggle.tsx",
+          "frontend/src/components/ChatInterface.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add React Query hooks for managing subscription state including useGetSubscriptionStatus for fetching status and useToggleSubscription for updating subscription preferences",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useGetSubscriptionStatus.ts",
+          "frontend/src/hooks/useToggleSubscription.ts",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useGetSubscriptionStatus.ts",
+          "frontend/src/hooks/useToggleSubscription.ts",
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/ChatInterface.tsx",
+    "frontend/src/components/SubscriptionToggle.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useGetSubscriptionStatus.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useToggleSubscription.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

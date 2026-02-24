@@ -1,0 +1,56 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add actor-based messaging system with user subscriptions",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Create a frontend UI component in the chat interface that allows authenticated users to toggle their subscription status on/off",
+      "acceptanceCriteria": [
+        "Subscription toggle is visible in the chat interface for authenticated users",
+        "Toggle button shows current subscription status",
+        "Clicking the toggle calls the backend subscription endpoint",
+        "UI reflects the updated subscription state after successful toggle"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SubscriptionToggle.tsx",
+          "operation": "create",
+          "description": "Create a subscription toggle component that displays the current subscription status using useGetSubscriptionStatus hook and provides a toggle button that calls useToggleSubscription mutation. The component should show loading states during status fetch and mutation, display error messages if operations fail, and only be visible to authenticated users. Use authorization component patterns to verify user authentication before rendering."
+        },
+        {
+          "path": "frontend/src/components/ChatInterface.tsx",
+          "operation": "modify",
+          "description": "Import and integrate the SubscriptionToggle component into the chat interface. Position it in a prominent location within the chat UI (e.g., near the header or input area) where authenticated users can easily access it. Ensure the toggle is only rendered when the user is authenticated by checking the identity state from useInternetIdentity hook."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add React Query hooks for managing subscription state including useGetSubscriptionStatus for fetching status and useToggleSubscription for updating subscription preferences",
+      "acceptanceCriteria": [
+        "useGetSubscriptionStatus hook queries the backend for current subscription status",
+        "useToggleSubscription hook provides a mutation to toggle subscription on/off",
+        "Hooks properly invalidate cache after subscription changes",
+        "Hooks handle loading and error states"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGetSubscriptionStatus.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that fetches the current user's subscription status by calling actor.isSubscribed(). The hook should be enabled only when the actor is available and not fetching, follow the same pattern as useGetCallerUserProfile for preventing flashes, use queryKey ['subscriptionStatus'], handle loading and error states properly, and return the subscription status boolean along with query metadata."
+        },
+        {
+          "path": "frontend/src/hooks/useToggleSubscription.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that toggles subscription status. The mutation function should check the current subscription status via queryClient.getQueryData(['subscriptionStatus']), call actor.subscribeToUpdates() if currently unsubscribed or actor.unsubscribeFromUpdates() if subscribed, and invalidate the ['subscriptionStatus'] query on success to refresh the UI. Handle errors appropriately and provide loading states during the mutation."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add exports for the new subscription hooks (useGetSubscriptionStatus and useToggleSubscription) to make them available throughout the application alongside existing query and mutation hooks."
+        }
+      ]
+    }
+  ]
+}

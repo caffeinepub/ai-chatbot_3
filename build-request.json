@@ -1,0 +1,75 @@
+{
+  "kind": "build_request",
+  "title": "Add actor-based messaging system with user subscriptions",
+  "projectName": "AI Chatbot",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Implement a subscription system in the backend main actor allowing users to subscribe to receive notifications or updates about new messages or events",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "you can select any actor feature"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can subscribe to notifications via a backend endpoint",
+        "Subscriptions are stored and associated with user principals",
+        "Subscriptions persist across canister upgrades",
+        "Users can unsubscribe from notifications"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a frontend UI component in the chat interface that allows authenticated users to toggle their subscription status on/off",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Subscription toggle is visible in the chat interface for authenticated users",
+        "Toggle button shows current subscription status",
+        "Clicking the toggle calls the backend subscription endpoint",
+        "UI reflects the updated subscription state after successful toggle"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add React Query hooks for managing subscription state including useGetSubscriptionStatus for fetching status and useToggleSubscription for updating subscription preferences",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useGetSubscriptionStatus hook queries the backend for current subscription status",
+        "useToggleSubscription hook provides a mutation to toggle subscription on/off",
+        "Hooks properly invalidate cache after subscription changes",
+        "Hooks handle loading and error states"
+      ]
+    }
+  ],
+  "constraints": [
+    "Preserve single-actor architecture in backend/main.mo",
+    "Do not modify immutable frontend paths including useInternetIdentity.ts, useActor.ts, main.tsx, and components/ui",
+    "Maintain existing MixinAuthorization and AccessControl patterns",
+    "Ensure subscription data persists across canister upgrades"
+  ],
+  "nonGoals": [
+    "Real-time push notifications via WebSockets",
+    "Email or SMS notification delivery",
+    "Third-party notification service integration",
+    "Notification scheduling or delayed delivery"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
